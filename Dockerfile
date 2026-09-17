@@ -11,4 +11,5 @@ RUN curl -fsSL https://install.typst.community/install.sh | sh
 
 COPY . /work
 RUN typst compile cv.typ public/cv.pdf
+RUN typst compile cv-short.typ public/cv-short.pdf
 RUN npm install && npm run build

@@ -154,8 +154,8 @@
           columns: (auto, auto),
           gutter: 1em,
           [Vietnamese], [Native],
-          [English], [Professional],
-          [Japanese], [Work Proficient],
+          [English], [Fluent],
+          [Japanese], [Proficient],
         )
       ],
     )
