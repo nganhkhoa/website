@@ -1,8 +1,28 @@
 import { defineConfig } from "vite";
 import adapter from "elm-pages/adapter/netlify.js";
+import path from "node:path";
+
+// Generated HTML is fetched by a custom element, not imported by Vite, so Vite's
+// normal HTML HMR does not reload the /blog/... route when the file changes.
+export function generatedBlogReloadPlugin() {
+  return {
+    name: "generated-blog-reload",
+    apply: "serve",
+    configureServer(server) {
+      const dir = path.resolve(server.config.root, "public/generated-blog");
+      server.watcher.add(dir);
+      const reload = (file) => {
+        if (path.dirname(path.resolve(file)) === dir && /^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path.basename(file))) {
+          server.ws.send({ type: "full-reload", path: "*" });
+        }
+      };
+      for (const event of ["add", "change", "unlink"]) server.watcher.on(event, reload);
+    },
+  };
+}
 
 export default {
-  vite: defineConfig({}),
+  vite: defineConfig({ plugins: [generatedBlogReloadPlugin()] }),
   adapter,
   headTagsTemplate(context) {
     return `
@@ -19,6 +39,7 @@ export default {
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
     onload="renderMathInElement(document.body);"></script>
 
+<script defer src="/generated-blog-view.js"></script>
 <script defer type="text/javascript">
     const katexRender = () => {
       renderMathInElement(document.body, {

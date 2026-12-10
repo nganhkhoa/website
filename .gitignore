@@ -3,3 +3,16 @@ elm-stuff/
 dist/
 .elm-pages/
 functions/render/elm-pages-cli.js
+
+# Generated blog HTML and Rocq build/documentation artifacts.
+/public/generated-blog/
+/content/blog/**/*.vo
+/content/blog/**/*.vos
+/content/blog/**/*.vok
+/content/blog/**/*.vio
+/content/blog/**/*.glob
+/content/blog/**/.*.aux
+/content/blog/**/.lia.cache
+/content/blog/**/.nia.cache
+/content/blog/**/coqdoc.css
+/content/blog/**/*.html

@@ -1,0 +1,7 @@
+title: "Intro to PL theory (Rocq version)"
+subtitle: ""
+summary: ""
+published: "2026-12-09"
+draft: false
+rocqFiles: [main.v, LambdaCalculus.v, DeterministicLambdaCalculus.v, SimplyTypedLambdaCalculus.v]
+rocqCheck: true

@@ -5,7 +5,7 @@ ENV PATH="$TYPST_INSTALL/bin:$PATH"
 
 WORKDIR /work
 
-RUN apk add curl
+RUN apk add --no-cache curl rocq
 RUN npm install elm lamdera
 RUN curl -fsSL https://install.typst.community/install.sh | sh
 

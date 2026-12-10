@@ -7,7 +7,7 @@ import FatalError exposing (FatalError)
 import Head
 import Head.Seo as Seo
 import Html.Styled exposing (..)
-import Html.Styled.Attributes exposing (class, style)
+import Html.Styled.Attributes exposing (attribute, class, href, style)
 import Json.Decode as Decode exposing (Decoder)
 import Json.Decode.Extra
 import Link exposing (Link)
@@ -83,12 +83,14 @@ type alias ArticleMetadata =
 
     -- , image : Pages.Url.Url
     , draft : Bool
+    , generatedHtml : Maybe String
+    , generatedFormat : Maybe String
     }
 
 
 frontmatterDecoder : Decoder ArticleMetadata
 frontmatterDecoder =
-    Decode.map5 ArticleMetadata
+    Decode.map7 ArticleMetadata
         (Decode.field "title" Decode.string)
         (Decode.field "subtitle" Decode.string)
         (Decode.field "summary" Decode.string)
@@ -110,6 +112,8 @@ frontmatterDecoder =
             |> Decode.maybe
             |> Decode.map (Maybe.withDefault False)
         )
+        (Decode.maybe (Decode.field "generatedHtml" Decode.string))
+        (Decode.maybe (Decode.field "generatedFormat" Decode.string))
 
 
 head :
@@ -146,7 +150,19 @@ view app shared =
         [ article [ class "paperlike" ]
             [ h1 [] [ text app.data.metadata.title ]
             , h1 [ style "font-size" "1.5em" ] [ text app.data.metadata.subtitle ]
-            , section [] rendered
+            , section []
+                (case app.data.metadata.generatedHtml of
+                    Just url ->
+                        [ node "generated-blog-view"
+                            [ attribute "src" url
+                            , attribute "format" (Maybe.withDefault "rocq" app.data.metadata.generatedFormat)
+                            ]
+                            [ a [ href url ] [ text "Open the generated article" ] ]
+                        ]
+
+                    Nothing ->
+                        rendered
+                )
             ]
         ]
     }
